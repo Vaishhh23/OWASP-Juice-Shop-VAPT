@@ -53,11 +53,11 @@ A total of **10 vulnerabilities** were identified and documented. Below are the 
 
 ### 6. Poison Null Byte Bypass
 *Bypassing the file extension filter (`403 Error`) using a Poison Null Byte (`%2500.md`).*
-![Poison Null Byte Banner](./poison%20null%20byte.png)
+![Poison Null Byte Banner](./Poison%20Null%20Byte.png)
 
 ### 7. Broken Access Control (Basket IDOR)
 *Changing the basket ID from `1` to `2` allows an attacker to view another user's shopping cart.*
-![Basket IDOR](./Broken%20Access%20Control.png)
+![Basket IDOR](./IDOR.png)
 
 ### 8. Cross-Site Scripting (XSS)
 *Injecting an iframe payload into the search bar to execute arbitrary JavaScript.*

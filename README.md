@@ -1,5 +1,3 @@
-
-
 # 🛡️ OWASP Juice Shop - Web Application Penetration Test (VAPT)
 
 ## 📌 Project Overview
@@ -23,7 +21,7 @@ A total of **10 vulnerabilities** were identified and documented. Below are the 
 | 03 | **SQL Injection** (Search Bar) | 🔴 Critical | 9.8 |
 | 04 | **Broken Access Control** (Exposed `/api/Users`) | 🟠 High | 7.5 |
 | 05 | **Sensitive Data Exposure** (Exposed `/ftp` Directory) | 🟠 High | 7.5 |
-| 06 | **Poison Null Byte** (Bypassing file upload restrictions) | 🟠 High | 7.5 |
+| 06 | **Poison Null Byte** (Bypassing file restrictions) | 🟠 High | 7.5 |
 | 07 | **Weak Password Reset** (OSINT Exploitation) | 🟠 High | 8.8 |
 | 08 | **Broken Access Control** (IDOR on Shopping Cart) | 🟡 Medium | 6.5 |
 | 09 | **Cross-Site Scripting (XSS)** | 🟡 Medium | 6.1 |
@@ -33,49 +31,45 @@ A total of **10 vulnerabilities** were identified and documented. Below are the 
 
 ## 🖼️ Proof of Concept (PoC) Screenshots
 
-### 1. Mass Assignment (Admin Registration)
+### 1. SQL Injection (Authentication Bypass)
+*Bypassing the login mechanism using the payload `' OR 1=1--`, resulting in a valid admin token.*
+![SQLi Login](./SQL%20injection.png)
+
+### 2. SQL Injection (Search Bar)
+*Using a `UNION SELECT` payload to extract database information via the search bar.*
+![SQLi Search](./SQL%20Injection%20on%20Search%20Bar.png)
+
+### 3. Mass Assignment (Admin Registration)
 *By adding `"role":"admin"` to the registration request, a standard user can create an administrator account.*
-![Admin Registration](./admin-registration.png)
+![Admin Registration](./Admin%20registration.png)
 
-### 2. Broken Access Control (Basket IDOR)
-*Changing the basket ID from `1` to `2` allows an attacker to view another user's shopping cart.*
-![Basket IDOR](./basket-idor.png)
-
-### 3. Exposed User API (`/api/Users`)
+### 4. Exposed User API (`/api/Users`)
 *Any authenticated user can query the `/api/Users` endpoint to dump the entire user database, including emails and password hashes.*
-![API Users Dump](./api-users.png)
+![API Users Dump](./Exposed%20User%20Credentials.png)
 
-### 4. Forgotten Developer Backup
-*Accessing a forgotten backup file left on the server.*
-![Developer Backup Banner](./forgotten-backup.png)
-
-### 5. Weak Password Reset (OSINT)
-*Resetting the password of a privileged user by guessing the security question answer via OSINT.*
-![Password Reset OSINT](./password-reset.png)
+### 5. Sensitive Data Exposure (Confidential Document)
+*Accessing confidential business documents directly from the `/ftp` directory.*
+![Confidential Document](./Sensitive%20Data%20Exposure.png)
 
 ### 6. Poison Null Byte Bypass
 *Bypassing the file extension filter (`403 Error`) using a Poison Null Byte (`%2500.md`).*
-![Poison Null Byte Banner](./poison-null-byte.png)
+![Poison Null Byte Banner](./poison%20null%20byte.png)
 
-### 7. Error Handling / Stack Trace
-*The server reveals internal directory structures and framework versions (Express) when an invalid file is requested.*
-![Stack Trace Error](./stack-trace.png)
+### 7. Broken Access Control (Basket IDOR)
+*Changing the basket ID from `1` to `2` allows an attacker to view another user's shopping cart.*
+![Basket IDOR](./Broken%20Access%20Control.png)
 
-### 8. Sensitive Data Exposure (Confidential Document)
-*Accessing confidential business documents (e.g., `acquisitions.md`) directly from the `/ftp` directory.*
-![Confidential Document](./confidential-doc.png)
-
-### 9. SQL Injection (Authentication Bypass)
-*Bypassing the login mechanism using the payload `' OR 1=1--`, resulting in a valid admin token.*
-![SQLi Login](./sqli-login.png)
-
-### 10. SQL Injection (Search Bar)
-*Using a `UNION SELECT` payload to extract database information via the search bar.*
-![SQLi Search](./sqli-search.png)
-
-### 11. Cross-Site Scripting (XSS)
+### 8. Cross-Site Scripting (XSS)
 *Injecting an iframe payload into the search bar to execute arbitrary JavaScript.*
-![XSS Alert](./xss-popup.png)
+![XSS Alert](./XSS.png)
+
+### 9. Weak Password Reset (OSINT)
+*Resetting the password of a privileged user by guessing the security question answer via OSINT.*
+![Password Reset OSINT](./password%20reset.png)
+
+### 10. Forgotten Developer Backup
+*Accessing a forgotten backup file left on the server.*
+![Developer Backup Banner](./Forgotten%20developer%20backup.png)
 
 ---
 
@@ -90,6 +84,5 @@ The report includes:
 *   Remediation Advice for Developers
 
 👉 **[Click here to view the full report](./REPORT_NAME.pdf)** 
-
 ## ⚠️ Disclaimer
 This penetration test was conducted in a strictly controlled, local environment (localhost) against a deliberately vulnerable application for educational purposes. No unauthorized systems were targeted. 
